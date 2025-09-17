@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* custom tokens if needed */
+/* :root { --brand: #2563eb; } */
+

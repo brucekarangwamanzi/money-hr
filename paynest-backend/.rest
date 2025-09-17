@@ -1,0 +1,122 @@
+### Auth Endpoints
+
+### Register User
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "John Doe",
+  "email": "john@example.com",
+  "password": "password123",
+  "role": "employee"
+}
+
+### Login User
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### Get Current User
+GET http://localhost:5000/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImQ3N2FhMGZiLTNmYTQtNGM2OC1hN2RiLWU0M2NlNGM4ZjhmMiIsInJvbGUiOiJlbXBsb3llZSIsImlhdCI6MTc1NzE1MTc0NywiZXhwIjoxNzU3NzU2NTQ3fQ.ZIrcP8dOa8VZVy6pO9oGHo844nQ7l61UYK3nqNFvC5w
+
+### Employee Endpoints
+
+### Create Department
+POST http://localhost:5000/api/employees/departments
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImQ3N2FhMGZiLTNmYTQtNGM2OC1hN2RiLWU0M2NlNGM4ZjhmMiIsInJvbGUiOiJlbXBsb3llZSIsImlhdCI6MTc1NzE1MTc0NywiZXhwIjoxNzU3NzU2NTQ3fQ.ZIrcP8dOa8VZVy6pO9oGHo844nQ7l61UYK3nqNFvC5w
+Content-Type: application/json
+
+{
+  "name": "Engineering",
+  "description": "Engineering Department"
+}
+
+### Onboard Employee
+POST http://localhost:5000/api/employees/onboard
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImQ3N2FhMGZiLTNmYTQtNGM2OC1hN2RiLWU0M2NlNGM4ZjhmMiIsInJvbGUiOiJlbXBsb3llZSIsImlhdCI6MTc1NzE1MTc0NywiZXhwIjoxNzU3NzU2NTQ3fQ.ZIrcP8dOa8VZVy6pO9oGHo844nQ7l61UYK3nqNFvC5w
+
+{
+  "fullName": "Jane Doe",
+  "email": "jane@example.com",
+  "password": "password123",
+  "jobTitle": "Developer",
+  "phone": "1234567890",
+  "address": "123 Main St",
+  "startDate": "2023-01-01",
+  "departmentId": 1
+}
+
+### Savings Endpoints
+
+### Create Savings
+POST http://localhost:5000/api/savings/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImQ3N2FhMGZiLTNmYTQtNGM2OC1hN2RiLWU0M2NlNGM4ZjhmMiIsInJvbGUiOiJlbXBsb3llZSIsImlhdCI6MTc1NzE1MTc0NywiZXhwIjoxNzU3NzU2NTQ3fQ.ZIrcP8dOa8VZVy6pO9oGHo844nQ7l61UYK3nqNFvC5w
+Content-Type: application/json
+
+{
+  "employeeId": 1,
+  "amount": 1000
+}
+
+### Get All Savings (HR/Admin)
+GET http://localhost:5000/api/savings/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjNmM2FkNmViLTMxMWMtNDdlNC1iNGE4LWY5YjZmN2JjMDc2YSIsInJvbGUiOiJlbXBsb3llZSIsImlhdCI6MTc1NzE0NjE2MywiZXhwIjoxNzU3NzUwOTYzfQ.bOXI4Dm0u5sqx7VfqXJdAiQdOVYxjMF-iJGdvggdSLg
+
+### Get Savings by Employee
+GET http://localhost:5000/api/savings/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjNmM2FkNmViLTMxMWMtNDdlNC1iNGE4LWY5YjZmN2JjMDc2YSIsInJvbGUiOiJlbXBsb3llZSIsImlhdCI6MTc1NzE0NjE2MywiZXhwIjoxNzU3NzUwOTYzfQ.bOXI4Dm0u5sqx7VfqXJdAiQdOVYxjMF-iJGdvggdSLg
+
+### Withdraw Savings
+PUT http://localhost:5000/api/savings/withdraw/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjNmM2FkNmViLTMxMWMtNDdlNC1iNGE4LWY5YjZmN2JjMDc2YSIsInJvbGUiOiJlbXBsb3llZSIsImlhdCI6MTc1NzE0NjE2MywiZXhwIjoxNzU3NzUwOTYzfQ.bOXI4Dm0u5sqx7VfqXJdAiQdOVYxjMF-iJGdvggdSLg
+Content-Type: application/json
+
+{
+  "amount": 500
+}
+
+### Advance Endpoints
+
+### Employee Requesting an Advance
+POST http://localhost:5000/api/advances
+Authorization: Bearer <employee_token>
+Content-Type: application/json
+
+{
+  "amount": 300
+}
+
+### Employee Viewing Own Requests
+GET http://localhost:5000/api/advances
+Authorization: Bearer <employee_token>
+
+### HR Viewing All Requests
+GET http://localhost:5000/api/advances
+Authorization: Bearer <hr_token>
+
+### HR Approving/Rejecting Advance
+PUT http://localhost:5000/api/advances/1
+Authorization: Bearer <hr_token>
+Content-Type: application/json
+
+{
+  "status": "approved",
+  "notes": "Approved based on performance"
+}
+
+### Admin Deleting Advance
+DELETE http://localhost:5000/api/advances/1
+Authorization: Bearer <admin_token>
+
+### Get Audit Trail for Advance
+GET http://localhost:5000/api/advances/5/audit
+Authorization: Bearer <hr_token>
+
+### check
+POST /api/ai/analyze-payroll
+body: { payrollId: 123 }
